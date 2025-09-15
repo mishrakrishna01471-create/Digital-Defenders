@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Defenders — Cyber Security Awareness</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #0d1117;
+      color: #c9d1d9;
+    }
+
+    .page {
+      width: 100%;
+      height: 100vh;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* Login Page */
+    .login-box {
+      width: 300px;
+      margin: 10% auto;
+      padding: 30px;
+      background: #161b22;
+      border-radius: 10px;
+      border: 2px solid #1f6feb;
+      text-align: center;
+    }
+
+    .login-box input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: 1px solid #30363d;
+      background: #0d1117;
+      color: #c9d1d9;
+    }
+
+    .login-box button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      background: #1f6feb;
+      color: white;
+      cursor: pointer;
+    }
+
+    .login-box button:hover {
+      background: #2188ff;
+    }
+
+    /* Home Page */
+    .branding {
+      text-align: center;
+      font-size: 24px;
+      padding: 20px;
+      font-weight: bold;
+      color: #39ff14;
+    }
+
+    .features-box {
+      background: #161b22;
+      border: 2px solid #1f6feb;
+      border-radius: 10px;
+      padding: 20px;
+      margin: 20px;
+    }
+
+    .features-box h3 {
+      color: #1f6feb;
+    }
+
+    .features-box ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .features-box li {
+      padding: 5px 0;
+      color: #39ff14;
+    }
+
+    main {
+      padding: 20px;
+    }
+
+    .section {
+      margin: 30px 0;
+      padding: 20px;
+      background: #161b22;
+      border-radius: 10px;
+      border: 2px solid #1f6feb;
+    }
+
+    .section h2 {
+      color: #1f6feb;
+    }
+
+    .section ul {
+      list-style: disc inside;
+    }
+
+    .section input {
+      padding: 8px;
+      width: 70%;
+      border-radius: 5px;
+      border: 1px solid #30363d;
+      background: #0d1117;
+      color: #c9d1d9;
+      margin-right: 10px;
+    }
+
+    .section button.btn {
+      padding: 8px 15px;
+      background: #1f6feb;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .section button.btn:hover {
+      background: #2188ff;
+    }
+
+    #quizOptions button {
+      display: block;
+      margin: 5px 0;
+      width: 100%;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <!-- Login Page -->
+  <div id="loginPage" class="page">
+    <div class="login-box">
+      <h2>Login</h2>
+      <input type="text" id="username" placeholder="Username">
+      <input type="password" id="password" placeholder="Password">
+      <button onclick="login()">Login</button>
+      <p id="loginError"></p>
+    </div>
+  </div>
+
+  <!-- Home Page -->
+  <div id="homePage" class="page hidden">
+    <div class="branding">⚔️ Digital Defenders</div>
+
+    <aside class="features-box">
+      <h3>📌 Features</h3>
+      <ul>
+        <li>Cyber Security Awareness Notes</li>
+        <li>Digital Cyber Chatbot</li>
+        <li>Cyber Security Tutorial Playlist</li>
+        <li>Password Strength Checker</li>
+        <li>Interactive Quizzes</li>
+        <li>Latest Cyber News</li>
+      </ul>
+    </aside>
+
+    <main>
+      <!-- Notes -->
+      <section class="section">
+        <h2>Cyber Security Awareness Notes</h2>
+        <ul>
+          <li>Use strong passwords and 2FA.</li>
+          <li>Never share personal info on unknown sites.</li>
+          <li>Update software regularly.</li>
+          <li>Be cautious of phishing emails.</li>
+          <li>Backup important data frequently.</li>
+        </ul>
+      </section>
+
+      <!-- Chatbot -->
+      <section class="section">
+        <h2>Digital Cyber Chatbot</h2>
+        <input type="text" id="chatQuery" placeholder="Ask me anything about cyber security">
+        <button class="btn" onclick="askChatbot()">Send</button>
+        <p id="chatAnswer"></p>
+      </section>
+
+      <!-- Tutorial Playlist -->
+      <section class="section">
+        <h2>Cyber Security Tutorial Playlist</h2>
+        <a href="https://www.youtube.com/playlist?list=PLzD4yIPua6noAGOW_xe3WW4oWr0LJsivE" target="_blank" class="btn">▶ Watch Playlist</a>
+      </section>
+
+      <!-- Password Checker -->
+      <section class="section">
+        <h2>Password Strength Checker</h2>
+        <input type="password" id="passwordBox" placeholder="Enter password">
+        <button class="btn" onclick="checkPassword()">Check Strength</button>
+        <p id="passwordResult"></p>
+      </section>
+
+      <!-- Interactive Quizzes -->
+      <section class="section">
+        <h2>Interactive Quizzes</h2>
+        <button class="btn" onclick="startQuiz()">Play Quiz</button>
+        <div id="quizContainer" class="hidden">
+          <p id="quizQuestion"></p>
+          <div id="quizOptions"></div>
+          <button class="btn" onclick="nextQuestion()">Next</button>
+          <p id="quizResult"></p>
+        </div>
+      </section>
+
+      <!-- Latest Cyber News -->
+      <section class="section">
+        <h2>Latest Cyber News</h2>
+        <ul>
+          <li><a href="https://en.wikipedia.org/wiki/NotPetya_cyberattack" target="_blank">NotPetya Cyberattack Overview</a></li>
+          <li><a href="https://en.wikipedia.org/wiki/Equifax_data_breach" target="_blank">Equifax Data Breach</a></li>
+          <li><a href="https://en.wikipedia.org/wiki/Stuxnet" target="_blank">Stuxnet Malware Overview</a></li>
+          <li><a href="https://en.wikipedia.org/wiki/SolarWinds_cyberattack" target="_blank">SolarWinds Hack 2020</a></li>
+          <li><a href="https://en.wikipedia.org/wiki/Yahoo!_data_breaches" target="_blank">Yahoo Data Breach</a></li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function login(){
+      const user = document.getElementById('username').value;
+      const pass = document.getElementById('password').value;
+
+      if(user === "admin" && pass === "1234"){
+        document.getElementById('loginPage').classList.add('hidden');
+        document.getElementById('homePage').classList.remove('hidden');
+      } else {
+        document.getElementById('loginError').innerText = "Incorrect Username or Password!";
+      }
+    }
+
+    async function askChatbot(){
+      const query = document.getElementById('chatQuery').value;
+      try {
+        const res = await fetch(`http://localhost:5000/api/chatbot?q=${encodeURIComponent(query)}`);
+        const data = await res.json();
+        document.getElementById('chatAnswer').innerText = data.answer;
+      } catch (err) {
+        document.getElementById('chatAnswer').innerText = "⚠️ Chatbot backend not connected.";
+      }
+    }
+
+    let quizData = [];
+    let quizIndex = 0;
+
+    async function loadQuiz(){
+      try {
+        const res = await fetch('http://localhost:5000/api/quiz');
+        quizData = await res.json();
+      } catch {
+        quizData = [
+          {question: "What is phishing?", options: ["Fishing on internet", "Online scam to steal info", "Game"], answer: "Online scam to steal info"},
+          {question: "Strong password should include?", options: ["Only numbers", "Only letters", "Mix of letters, numbers & symbols"], answer: "Mix of letters, numbers & symbols"}
+        ];
+      }
+    }
+
+    function startQuiz(){
+      document.getElementById('quizContainer').classList.remove('hidden');
+      quizIndex = 0;
+      showQuestion();
+    }
+
+    function showQuestion(){
+      const q = quizData[quizIndex];
+      document.getElementById('quizQuestion').innerText = q.question;
+      const optDiv = document.getElementById('quizOptions');
+      optDiv.innerHTML = "";
+      q.options.forEach(opt=>{
+        const btn = document.createElement('button');
+        btn.className = "btn";
+        btn.innerText = opt;
+        btn.onclick = ()=>checkAnswer(opt);
+        optDiv.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(selected){
+      const q = quizData[quizIndex];
+      document.getElementById('quizResult').innerText = selected===q.answer ? "Correct ✅" : "Wrong ❌";
+    }
+
+    function nextQuestion(){
+      quizIndex++;
+      if(quizIndex<quizData.length) showQuestion();
+      else document.getElementById('quizContainer').innerHTML = "<p>Quiz Finished!</p>";
+    }
+
+    function checkPassword() {
+      const password = document.getElementById("passwordBox").value;
+      const result = document.getElementById("passwordResult");
+
+      let strength = 0;
+
+      if (password.length >= 6) strength++;
+      if (/[A-Z]/.test(password)) strength++;
+      if (/[a-z]/.test(password)) strength++;
+      if (/[0-9]/.test(password)) strength++;
+      if (/[^A-Za-z0-9]/.test(password)) strength++;
+
+      if (strength <= 2) {
+        result.textContent = "Weak 🔴";
+        result.style.color = "red";
+      } else if (strength === 3 || strength === 4) {
+        result.textContent = "Medium 🟠";
+        result.style.color = "orange";
+      } else if (strength === 5) {
+        result.textContent = "Strong 🟢";
+        result.style.color = "green";
+      } else {
+        result.textContent = "";
+      }
+    }
+
+    window.onload = loadQuiz;
+  </script>
+</body>
+</html>
